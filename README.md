@@ -74,3 +74,7 @@ To rebuild the PDF from `solver/`:
 ```sh
 pandoc S1_REPORT.md -o S1_REPORT.pdf --columns=400 --pdf-engine=xelatex -V mainfont="Cambria" -V monofont="Consolas" -V mathfont="Cambria Math"
 ```
+
+## Licence
+
+Apache License 2.0; see [LICENSE](LICENSE) and [NOTICE](NOTICE).
