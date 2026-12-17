@@ -5,7 +5,7 @@ author: "Johan Westraadt"
 date: "December 2026"
 documentclass: extarticle
 fontsize: 9pt
-geometry: margin=1.5cm
+geometry: margin=1.3cm
 colorlinks: true
 header-includes:
   - \usepackage{booktabs}
@@ -36,9 +36,11 @@ header-includes:
 
 The pixel is always 0.45 x target (allowed band 0.33-0.50), so 2.2 pixels per target resolution with a 10 % margin. Time costs 2-5 % of the maximum score.
 
-![S1-a on the SEM twin, central 384 x 384 pixels at 0.9 nm per pixel. Left: the starting column state, with the streaks of an astigmatic probe (d50 5.1 nm, fails). Right: the solver's final frame (d50 0.8 nm, CNR 8.7, passes).](report/figs/S1-a_seed3_twin_before_after.png){width=52%}
+![S1-a on the SEM twin, central 384 x 384 pixels at 0.9 nm per pixel. Left: the starting column state, with the streaks of an astigmatic probe (d50 5.1 nm, fails). Right: the solver's final frame (d50 0.8 nm, CNR 8.7, passes).](report/figs/S1-a_seed3_twin_before_after.png){width=38%}
 
 # Method
+
+**Where it comes from.** Estimating focus and both astigmatism terms from two images at different focus settings is the idea of MAPFoSt [1]; automatic SEM focusing and stigmation goes back to at least [2]. MAPFoSt is a Bayesian estimator; this solver uses its own, simpler linear fit to the log ratio of the power spectra and no MAPFoSt code. Image shifts are measured by phase correlation [3], and gold and carbon are separated with Otsu's threshold [4].
 
 1. **Defined state.** Read every control back and set only what differs, since each `Set` costs time (on the harness the aperture alone costs 1 s): InLens, 20 µm aperture, high-current mode, 512 x 384 store. A control without read-back is treated as absent and its correction skipped.
 2. **Focus pairs, coarse to fine:** (10 nm pixels, $\pm d$ = 5 µm), (3 nm, 1.5 µm), (1 nm, 0.3 µm). The finest stage repeats until the residuals are below threshold. The response gains are calibrated inside the run from the first two pairs.
@@ -53,7 +55,7 @@ The isotropic term gives the defocus *with its sign*, the anisotropic terms the 
 
 **Sampling and dose.** The pixel is always 0.45 x target, set through the magnification at the task's store size. The dose is set by the scan rate. The solver estimates the CNR from the last focus pair (contrast from the gold and carbon pixels, noise from the difference of the two frames) and scales it with $\sqrt{\text{dwell}}$. It uses a safe scan rate for each task, or one rate faster when the predicted CNR is at least 7.
 
-![One focus pair on the misaligned twin (S1-a). 1a, 1b: the two frames. 2a, 2b: their power spectra. 3: their log ratio, in which the specimen cancels. 4: the fitted model. 5: the residual. 6: the phase correlation, whose peak is the shift that gives the aperture alignment.](report/figs/walk_S1-a_seed3_1.png){width=86%}
+![One focus pair on the misaligned twin (S1-a). 1a, 1b: the two frames. 2a, 2b: their power spectra. 3: their log ratio, in which the specimen cancels. 4: the fitted model. 5: the residual. 6: the phase correlation, whose peak is the shift that gives the aperture alignment.](report/figs/walk_S1-a_seed3_1.png){width=62%}
 
 # Limitations
 
@@ -64,3 +66,10 @@ The isotropic term gives the defocus *with its sign*, the anisotropic terms the 
 # Transfer to a real microscope
 
 The approach is instrument-agnostic in principle: it needs only image pairs and the standard focus, stigmator and alignment controls, and it measures defocus with its sign from one pair instead of a through-focus sweep. Moving it to a real GeminiSEM would need: (1) an automatic **calibration routine** for the response matrices on a test specimen, rerun per high tension and aperture; (2) **drift handling**, since drift between the two frames is indistinguishable from aperture misalignment (alternate the order of the pair, or average $f+d, f-d, f+d$); (3) **lens hysteresis** and settling times, which make each `Set` slower and less repeatable than in the simulators (normalise lenses, step from one side); (4) a **detector model** for the dose: real brightness/contrast and amplifier gain mean grey levels are not electron counts, so the noise-to-dose scale has to be calibrated from the variance-versus-mean of the images; (5) specimen effects absent here: **carbon contamination and beam damage** from repeated high-magnification pairs, charging, and specimens with less texture than gold-on-carbon, where the spectral fit has fewer usable frequencies. The $\chi^2$ test and the coarse-to-fine design already give a natural fallback: a pair that does not fit is repeated at a coarser stage or on another field.
+
+# References
+
+1. Binding, J., Mikula, S. & Denk, W. (2013). Low-dosage maximum-a-posteriori focusing and stigmation. *Microscopy and Microanalysis* 19(1), 38-55. [doi:10.1017/S1431927612013852](https://doi.org/10.1017/S1431927612013852)
+2. Erasmus, S. J. & Smith, K. C. A. (1982). An automatic focusing and astigmatism correction system for the SEM and CTEM. *Journal of Microscopy* 127(2), 185-199. [doi:10.1111/j.1365-2818.1982.tb00412.x](https://doi.org/10.1111/j.1365-2818.1982.tb00412.x)
+3. Kuglin, C. D. & Hines, D. C. (1975). The phase correlation image alignment method. *Proc. IEEE Int. Conf. on Cybernetics and Society*, 163-165.
+4. Otsu, N. (1979). A threshold selection method from gray-level histograms. *IEEE Trans. Systems, Man, and Cybernetics* 9(1), 62-66. [doi:10.1109/TSMC.1979.4310076](https://doi.org/10.1109/TSMC.1979.4310076)

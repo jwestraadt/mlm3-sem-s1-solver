@@ -143,6 +143,18 @@ To rebuild the PDF from `solver/`:
 pandoc S1_REPORT.md -o S1_REPORT.pdf --columns=400 --pdf-engine=xelatex -V mainfont="Cambria" -V monofont="Consolas" -V mathfont="Cambria Math"
 ```
 
+## Method origin and references
+
+Estimating focus and astigmatism from two images at different focus settings is the idea of MAPFoSt [1]; automatic SEM
+focusing and stigmation goes back to at least [2]. This solver uses its own, simpler estimator (a linear fit to the log
+ratio of the two power spectra) and no MAPFoSt code. Image shifts use phase correlation [3]; the gold/carbon split uses
+Otsu's threshold [4].
+
+1. Binding, J., Mikula, S. & Denk, W. (2013). Low-dosage maximum-a-posteriori focusing and stigmation. *Microscopy and Microanalysis* 19(1), 38-55. [doi:10.1017/S1431927612013852](https://doi.org/10.1017/S1431927612013852)
+2. Erasmus, S. J. & Smith, K. C. A. (1982). An automatic focusing and astigmatism correction system for the SEM and CTEM. *Journal of Microscopy* 127(2), 185-199. [doi:10.1111/j.1365-2818.1982.tb00412.x](https://doi.org/10.1111/j.1365-2818.1982.tb00412.x)
+3. Kuglin, C. D. & Hines, D. C. (1975). The phase correlation image alignment method. *Proc. IEEE Int. Conf. on Cybernetics and Society*, 163-165.
+4. Otsu, N. (1979). A threshold selection method from gray-level histograms. *IEEE Trans. Systems, Man, and Cybernetics* 9(1), 62-66. [doi:10.1109/TSMC.1979.4310076](https://doi.org/10.1109/TSMC.1979.4310076)
+
 ## Licence
 
 Apache License 2.0; see [LICENSE](LICENSE) and [NOTICE](NOTICE).
