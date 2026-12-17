@@ -32,36 +32,94 @@ The secret seeds are untested.
 | `solver/README.md` | Development notes: calibration constants, guards, per-seed results, known limits |
 | `solver/report/` | Scripts that produce the report's figures, and the figures |
 
-## Setup
+## How to run it (for the judges)
 
-The solver needs the challenge code and EDMORE, which are not part of this repository. Clone the challenges next to
-the `solver/` folder (the solver looks for `MLM3_Challenges/` there) and follow their instructions for EDMORE:
+The solver runs against either backend of the challenge with the same code:
+
+- **Option A, the SEM twin** in the Microscopy Hackathon 3 desktop app (EDMORE). This is the default.
+- **Option B, the in-process challenge harness.** No app or server needed.
+
+It needs Python 3.12, the challenge repository and EDMORE.
+
+### 1. Install (once)
 
 ```sh
-git clone https://github.com/jwestraadt/mlm3-sem-s1-solver && cd mlm3-sem-s1-solver
-git clone https://github.com/christophys/MLM3_Challenges
+git clone https://github.com/jwestraadt/mlm3-sem-s1-solver
+cd mlm3-sem-s1-solver
+git clone https://github.com/christophys/MLM3_Challenges       # the solver looks for it here
+git clone https://github.com/ben-mengz/EDMORE ../EDMORE          # main branch, hackathon release v0.4.1
+export EDMORE=$PWD/../EDMORE                                     # PowerShell: $env:EDMORE = "$PWD\..\EDMORE"
 pip install -r MLM3_Challenges/requirements.txt
 ```
 
-See the [challenge README](https://github.com/christophys/MLM3_Challenges/blob/main/sem_resolution_dose/README.md)
-for how to start the SEM twin.
+`MLM3_Challenges/` must sit next to the `solver/` folder: `solver/s1_solver.py` adds `../MLM3_Challenges` to the
+Python path. The solver itself needs nothing beyond NumPy and Pillow, which the challenge requirements install.
 
-## Run
+### 2a. Option A: run on the SEM twin with the app
 
-On the SEM twin (it must be running on port 8300):
+1. Start the **Microscopy Hackathon 3** desktop app (EDMORE) and open the SEM twin. It serves the SmartSEM Remote API
+   on port 8300; its live page is at http://127.0.0.1:8310/, where you can watch the solver work.
+   Without the app: `python -m sem_twin` in `EDMORE/vendor/sem-twin`.
+2. Run one task and seed:
 
-```sh
-python -X utf8 solver/s1_solver.py --task S1-a --seed 3
-```
+   ```sh
+   python -X utf8 solver/s1_solver.py --task S1-a --seed 3
+   ```
 
-On the in-process challenge harness (no server needed):
+3. Run all three tasks:
+
+   ```sh
+   for t in S1-a S1-b S1-c; do python -X utf8 solver/s1_solver.py --task $t --seed 3; done
+   ```
+
+   In PowerShell:
+
+   ```powershell
+   foreach ($t in "S1-a","S1-b","S1-c") { python -X utf8 solver/s1_solver.py --task $t --seed 3 }
+   ```
+
+The twin is one shared instrument: run one solver at a time against it. Each run opens its own session, so the twin
+needs no reset between runs. A run takes 10-40 s of wall time, of which 1-3 s is counted as instrument time.
+
+### 2b. Option B: run on the challenge harness
 
 ```sh
 python -X utf8 solver/s1_solver.py --task S1-a --seed 3 --backend harness
 ```
 
-The output is one line of JSON: the challenge's own score for the run plus the final settings. Add `--verbose` for
-the per-stage estimates. The final frame is saved to `runs/`.
+This runs in-process and takes 30-60 s of wall time per run. The harness counts its own instrument clock.
+
+### 3. What you get
+
+stdout is one line of JSON: the result of the challenge's own scorer, `mlm3.sem.score.score_s1`, for the last
+grabbed frame. It holds `passed`, the four `checks` (resolution, sampling, dose, EHT), `resolution_nm`, `pixel_nm`,
+`cnr`, `time_s` and `score`, plus the solver's final settings. For example:
+
+```json
+{"task": "S1-a", "backend": "edmore", "passed": true, "checks": {"resolution": true, "sampling": true, "dose": true, "eht": true}, "resolution_nm": 0.82, "pixel_nm": 0.9, "cnr": 8.4, "time_s": 1.6, "score": 0.974, ...}
+```
+
+- `--verbose` prints the per-stage estimates (defocus, astigmatism, alignment) to stderr.
+- The final frame is saved to `runs/s1_final_<task>_seed<N>.tif`.
+- `--seed` selects the specimen and the hidden misalignments. Practice seeds are below 1000; the solver does not
+  depend on the seed.
+
+### 4. From your own evaluation code
+
+```python
+import sys
+sys.path[:0] = ["solver", "MLM3_Challenges"]
+from mlm3.sem import open_session
+from mlm3.sem.score import score_s1
+import s1_solver
+
+s = open_session("S1-b", 7)                  # option A; open_session("S1-b", 7, prefer="harness") for option B
+s1_solver.solve(s, task="S1-b")              # only SmartSEM Get/Set/Execute/Grab and images; ends on the scored frame
+print(score_s1(s))
+```
+
+`solve()` never reads the twin's hidden state (`Twin*` calls or `last_truth`), and it never checks which backend
+it is on.
 
 ## What is not here
 
