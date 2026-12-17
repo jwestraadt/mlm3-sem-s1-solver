@@ -29,7 +29,7 @@ The secret seeds are untested.
 | `solver/s1_solver.py` | The solver: `solve(session, task=None)` and a command line |
 | `solver/blurfit.py` | Image-only estimators: blur difference of a focus pair, image shift, contrast-to-noise |
 | `solver/S1_REPORT.pdf`, `solver/S1_REPORT.md` | The report and its source |
-| `solver/S1_slides.pptx`, `solver/S1_slides.pdf` | Presentation (6 slides, with speaker notes): challenge 3.24, results, method, the SEM digital twin, the method in AutoScript, convergence from far out |
+| `solver/S1_slides.pptx`, `solver/S1_slides.pdf` | Presentation (7 slides, with speaker notes): challenge 3.24, results, method, sampling and dose, the SEM digital twin, the method in AutoScript, convergence from far out |
 | `solver/README.md` | Development notes: calibration constants, guards, per-seed results, known limits |
 | `solver/report/` | Scripts that produce the report's figures, and the figures |
 

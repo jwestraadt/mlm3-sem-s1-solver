@@ -36,22 +36,24 @@ header-includes:
 
 The pixel is always 0.45 x target (allowed band 0.33-0.50), so 2.2 pixels per target resolution with a 10 % margin. Time costs 2-5 % of the maximum score.
 
-![S1-a on the SEM twin, central 384 x 384 pixels at 0.9 nm per pixel. Left: the starting column state, with the streaks of an astigmatic probe (d50 5.1 nm, fails). Right: the solver's final frame (d50 0.8 nm, CNR 8.7, passes).](report/figs/S1-a_seed3_twin_before_after.png){width=58%}
+![S1-a on the SEM twin, central 384 x 384 pixels at 0.9 nm per pixel. Left: the starting column state, with the streaks of an astigmatic probe (d50 5.1 nm, fails). Right: the solver's final frame (d50 0.8 nm, CNR 8.7, passes).](report/figs/S1-a_seed3_twin_before_after.png){width=52%}
 
 # Method
 
 1. **Defined state.** Read every control back and set only what differs, since each `Set` costs time (on the harness the aperture alone costs 1 s): InLens, 20 µm aperture, high-current mode, 512 x 384 store. A control without read-back is treated as absent and its correction skipped.
 2. **Focus pairs, coarse to fine:** (10 nm pixels, $\pm d$ = 5 µm), (3 nm, 1.5 µm), (1 nm, 0.3 µm). The finest stage repeats until the residuals are below threshold. The response gains are calibrated inside the run from the first two pairs.
 3. **Stigmator centring** from one pair with the stigmators at $\pm 3$ %.
-4. **Final frame** at the task's store, pixel 0.45 x target, at the fastest scan rate predicted to give CNR $\geq 7$.
+4. **Final frame** at the task's store, pixel 0.45 x target, at the scan rate chosen for the dose (below).
 
 **Defocus and astigmatism from a power-spectrum ratio.** With defocus $f$ and astigmatism $\mathbf A = (p,q)$, a Gaussian probe has covariance $\boldsymbol\Sigma(f) = s_0^2\mathbf I + (\alpha/2)^2[(f^2+|\mathbf A|^2)\mathbf I + 2f\mathbf M_A]$, $\mathbf M_A = \begin{psmallmatrix} p & q\\ q & -p\end{psmallmatrix}$, and an image's power spectrum is $P(\mathbf k) = |\hat O(\mathbf k)|^2 e^{-4\pi^2\mathbf k^{\mathsf T}\boldsymbol\Sigma\mathbf k} + N$. In the log ratio of the noise-subtracted spectra of frames at $f\pm d$ the specimen $|\hat O|^2$, the in-focus size $s_0$ and $|\mathbf A|^2$ all cancel, leaving a model linear in four numbers:
 $$\ln\frac{P_+-N_+}{P_--N_-} = c_0 - 4\pi^2\big[D(k_x^2+k_y^2) + P(k_x^2-k_y^2) + Q\,2k_xk_y\big],\qquad f = D/\kappa,\ \ \mathbf A = (P,Q)/\kappa,\ \ \kappa = (\alpha/2)^2 4d/\mathrm{px}^2.$$
 The isotropic term gives the defocus *with its sign*, the anisotropic terms the stigmator correction. It is a weighted least-squares fit over the frequencies where both spectra exceed 3 x the noise; the reduced $\chi^2$ flags pairs that do not follow the model.
 
-**Alignment from image shifts.** A misaligned aperture moves the image when the focus changes; the phase correlation of the same pair gives the shift $\boldsymbol\Delta$ and $\mathbf m = \mathbf J_{\mathrm{ap}}^{-1}\boldsymbol\Delta/2d$. A stigmator pair at $\pm\delta$ gives the centring error $\mathbf c = \mathbf G_{\mathrm{sa}}^{-1}\boldsymbol\Delta/2\delta$; without it the stigmator correction itself moved the final frame by up to 200 nm and the scored CNR collapsed. **Dose:** CNR $= (\mu_{\mathrm{Au}}-\mu_{\mathrm C})/\sqrt{\mu_{\mathrm C}}$ is estimated from the last pair (contrast from an Otsu split, noise from their high-passed difference, where the specimen cancels) and scaled by $\sqrt{\text{dwell}}$ to choose the scan rate.
+**Alignment from image shifts.** A misaligned aperture moves the image when the focus changes; the phase correlation of the same pair gives the shift $\boldsymbol\Delta$ and $\mathbf m = \mathbf J_{\mathrm{ap}}^{-1}\boldsymbol\Delta/2d$. A stigmator pair at $\pm\delta$ gives the centring error $\mathbf c = \mathbf G_{\mathrm{sa}}^{-1}\boldsymbol\Delta/2\delta$; without it the stigmator correction itself moved the final frame by up to 200 nm and the scored CNR collapsed.
 
-![One focus pair on the misaligned twin (S1-a). 1a, 1b: the two frames. 2a, 2b: their power spectra. 3: their log ratio, in which the specimen cancels. 4: the fitted model. 5: the residual. 6: the phase correlation, whose peak is the shift that gives the aperture alignment.](report/figs/walk_S1-a_seed3_1.png){width=92%}
+**Sampling and dose.** The pixel is always 0.45 x target, set through the magnification at the task's store size. The dose is set by the scan rate. The solver estimates the CNR from the last focus pair (contrast from the gold and carbon pixels, noise from the difference of the two frames) and scales it with $\sqrt{\text{dwell}}$. It uses a safe scan rate for each task, or one rate faster when the predicted CNR is at least 7.
+
+![One focus pair on the misaligned twin (S1-a). 1a, 1b: the two frames. 2a, 2b: their power spectra. 3: their log ratio, in which the specimen cancels. 4: the fitted model. 5: the residual. 6: the phase correlation, whose peak is the shift that gives the aperture alignment.](report/figs/walk_S1-a_seed3_1.png){width=86%}
 
 # Limitations
 
