@@ -8,6 +8,10 @@ sampled at Nyquist and has a gold/carbon contrast-to-noise ratio of at least 5, 
 The solver focuses, corrects astigmatism, aligns the aperture and centres the stigmators from image pairs alone. It
 uses only SmartSEM `Get` / `Set` / `Execute` / `Grab` calls and never reads the twin's hidden state.
 
+**Watch the video** (2 min 51 s):
+
+[![Watch the video: SEM autopilot, before and after alignment](solver/S1_thumbnail.png)](https://youtu.be/_wbTejAYvkI)
+
 **Read the report first:** [solver/S1_REPORT.pdf](solver/S1_REPORT.pdf) (two pages) has the results, the method with a worked
 power-spectrum example, the limitations and what it would take to run on a real microscope.
 
