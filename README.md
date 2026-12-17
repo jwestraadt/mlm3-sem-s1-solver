@@ -8,17 +8,17 @@ sampled at Nyquist and has a gold/carbon contrast-to-noise ratio of at least 5, 
 The solver focuses, corrects astigmatism, aligns the aperture and centres the stigmators from image pairs alone. It
 uses only SmartSEM `Get` / `Set` / `Execute` / `Grab` calls and never reads the twin's hidden state.
 
-**Read the report first:** [solver/S1_REPORT.pdf](solver/S1_REPORT.pdf) has the results, before/after images, the
-mathematics and two worked examples.
+**Read the report first:** [solver/S1_REPORT.pdf](solver/S1_REPORT.pdf) (two pages) has the results, the method with a worked
+power-spectrum example, the limitations and what it would take to run on a real microscope.
 
 ## Result
 
-All 51 verification runs passed on practice seeds.
+All 69 verification runs passed on practice seeds (15 distinct seeds).
 
 | Backend | Runs | Passed | Mean score | Instrument time |
 |:---|---:|---:|---:|:---|
-| SEM twin (option A) | 21 | 21 | 0.975 | 1.1-2.5 s |
-| Challenge harness (option B) | 30 | 30 | 0.962 | 2.0-2.9 s |
+| SEM twin (option A) | 30 | 30 | 0.974 | 1.1-3.0 s |
+| Challenge harness (option B) | 39 | 39 | 0.962 | 2.0-2.9 s |
 
 The secret seeds are untested.
 
