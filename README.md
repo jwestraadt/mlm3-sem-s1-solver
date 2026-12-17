@@ -29,6 +29,7 @@ The secret seeds are untested.
 | `solver/s1_solver.py` | The solver: `solve(session, task=None)` and a command line |
 | `solver/blurfit.py` | Image-only estimators: blur difference of a focus pair, image shift, contrast-to-noise |
 | `solver/S1_REPORT.pdf`, `solver/S1_REPORT.md` | The report and its source |
+| `solver/S1_slides.pptx` | Two presentation slides based on the report, with speaker notes |
 | `solver/README.md` | Development notes: calibration constants, guards, per-seed results, known limits |
 | `solver/report/` | Scripts that produce the report's figures, and the figures |
 
