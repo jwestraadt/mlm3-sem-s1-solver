@@ -5,7 +5,7 @@ author: "Johan Westraadt"
 date: "December 2026"
 documentclass: extarticle
 fontsize: 9pt
-geometry: margin=1.3cm
+geometry: margin=1.25cm
 colorlinks: true
 header-includes:
   - \usepackage{booktabs}
@@ -36,7 +36,7 @@ header-includes:
 
 The pixel is always 0.45 x target (allowed band 0.33-0.50), so 2.2 pixels per target resolution with a 10 % margin. Time costs 2-5 % of the maximum score.
 
-![S1-a on the SEM twin, central 384 x 384 pixels at 0.9 nm per pixel. Left: the starting column state, with the streaks of an astigmatic probe (d50 5.1 nm, fails). Right: the solver's final frame (d50 0.8 nm, CNR 8.7, passes).](report/figs/S1-a_seed3_twin_before_after.png){width=38%}
+![S1-a on the SEM twin, central 384 x 384 pixels at 0.9 nm per pixel. Left: the starting column state, with the streaks of an astigmatic probe (d50 5.1 nm, fails). Right: the solver's final frame (d50 0.8 nm, CNR 8.7, passes).](report/figs/S1-a_seed3_twin_before_after.png){width=35%}
 
 # Method
 
@@ -55,7 +55,7 @@ The isotropic term gives the defocus *with its sign*, the anisotropic terms the 
 
 **Sampling and dose.** The pixel is always 0.45 x target, set through the magnification at the task's store size. The dose is set by the scan rate. The solver estimates the CNR from the last focus pair (contrast from the gold and carbon pixels, noise from the difference of the two frames) and scales it with $\sqrt{\text{dwell}}$. It uses a safe scan rate for each task, or one rate faster when the predicted CNR is at least 7.
 
-![One focus pair on the misaligned twin (S1-a). 1a, 1b: the two frames. 2a, 2b: their power spectra. 3: their log ratio, in which the specimen cancels. 4: the fitted model. 5: the residual. 6: the phase correlation, whose peak is the shift that gives the aperture alignment.](report/figs/walk_S1-a_seed3_1.png){width=62%}
+![One focus pair on the misaligned twin (S1-a). 1a, 1b: the two frames. 2a, 2b: their power spectra. 3: their log ratio, in which the specimen cancels. 4: the fitted model. 5: the residual. 6: the phase correlation, whose peak is the shift that gives the aperture alignment.](report/figs/walk_S1-a_seed3_1.png){width=56%}
 
 # Limitations
 
@@ -66,6 +66,10 @@ The isotropic term gives the defocus *with its sign*, the anisotropic terms the 
 # Transfer to a real microscope
 
 The approach is instrument-agnostic in principle: it needs only image pairs and the standard focus, stigmator and alignment controls, and it measures defocus with its sign from one pair instead of a through-focus sweep. Moving it to a real GeminiSEM would need: (1) an automatic **calibration routine** for the response matrices on a test specimen, rerun per high tension and aperture; (2) **drift handling**, since drift between the two frames is indistinguishable from aperture misalignment (alternate the order of the pair, or average $f+d, f-d, f+d$); (3) **lens hysteresis** and settling times, which make each `Set` slower and less repeatable than in the simulators (normalise lenses, step from one side); (4) a **detector model** for the dose: real brightness/contrast and amplifier gain mean grey levels are not electron counts, so the noise-to-dose scale has to be calibrated from the variance-versus-mean of the images; (5) specimen effects absent here: **carbon contamination and beam damage** from repeated high-magnification pairs, charging, and specimens with less texture than gold-on-carbon, where the spectral fit has fewer usable frequencies. The $\chi^2$ test and the coarse-to-fine design already give a natural fallback: a pair that does not fit is repeated at a coarser stage or on another field.
+
+# Acknowledgements
+
+The literature research, the solver's design and implementation, the testing and this report were carried out with Claude Code (Anthropic), an AI coding agent, under the author's direction. Thanks to the hackathon organisers and the Berlin group for the digital twin and for making the code freely available.
 
 # References
 

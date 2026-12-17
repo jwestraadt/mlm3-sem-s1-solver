@@ -156,6 +156,12 @@ Otsu's threshold [4].
 3. Kuglin, C. D. & Hines, D. C. (1975). The phase correlation image alignment method. *Proc. IEEE Int. Conf. on Cybernetics and Society*, 163-165.
 4. Otsu, N. (1979). A threshold selection method from gray-level histograms. *IEEE Trans. Systems, Man, and Cybernetics* 9(1), 62-66. [doi:10.1109/TSMC.1979.4310076](https://doi.org/10.1109/TSMC.1979.4310076)
 
+## Acknowledgements
+
+The literature research, the solver's design and implementation, the testing and the report were carried out with
+[Claude Code](https://claude.com/claude-code) (Anthropic), an AI coding agent, under the author's direction. Thanks to
+the hackathon organisers and the Berlin group for the digital twin and for making the code freely available.
+
 ## Licence
 
 Apache License 2.0; see [LICENSE](LICENSE) and [NOTICE](NOTICE).
