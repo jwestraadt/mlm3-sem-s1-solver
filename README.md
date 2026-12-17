@@ -41,6 +41,11 @@ The solver runs against either backend of the challenge with the same code:
 
 It needs Python 3.12, the challenge repository and EDMORE.
 
+> **Tested.** These steps were followed exactly, on Windows 11, in a new, empty Python 3.12 environment, with fresh
+> clones of this repository, `MLM3_Challenges` and EDMORE from GitHub. The install took about 1.5 minutes. The solver then
+> passed all checks on both backends, with scores matching the report: harness S1-a seed 3 scored 0.961;
+> SEM twin S1-a, S1-b and S1-c seed 3 scored 0.978, 0.984 and 0.977.
+
 ### 1. Install (once)
 
 ```sh
