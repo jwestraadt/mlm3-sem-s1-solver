@@ -40,7 +40,7 @@ The pixel is always 0.45 x target (allowed band 0.33-0.50), so 2.2 pixels per ta
 
 # Method
 
-**Where it comes from.** Estimating focus and both astigmatism terms from two images at different focus settings is the idea of MAPFoSt [1]; automatic SEM focusing and stigmation goes back to at least [2]. MAPFoSt is a Bayesian estimator; this solver uses its own, simpler linear fit to the log ratio of the power spectra and no MAPFoSt code. Image shifts are measured by phase correlation [3], and gold and carbon are separated with Otsu's threshold [4].
+**Where it comes from.** Estimating focus and both astigmatism terms from two images at different focus settings is the idea of MAPFoSt [1]; automatic SEM focusing and stigmation goes back to at least [2]. MAPFoSt is a Bayesian estimator; this solver uses its own, simpler linear fit to the log ratio of the power spectra and no MAPFoSt code. The GeminiSEM twin's own built-in autofocus also uses MAPFoSt. Image shifts are measured by phase correlation [3], and gold and carbon are separated with Otsu's threshold [4].
 
 1. **Defined state.** Read every control back and set only what differs, since each `Set` costs time (on the harness the aperture alone costs 1 s): InLens, 20 µm aperture, high-current mode, 512 x 384 store. A control without read-back is treated as absent and its correction skipped.
 2. **Focus pairs, coarse to fine:** (10 nm pixels, $\pm d$ = 5 µm), (3 nm, 1.5 µm), (1 nm, 0.3 µm). The finest stage repeats until the residuals are below threshold. The response gains are calibrated inside the run from the first two pairs.

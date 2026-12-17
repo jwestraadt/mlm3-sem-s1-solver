@@ -147,7 +147,8 @@ pandoc S1_REPORT.md -o S1_REPORT.pdf --columns=400 --pdf-engine=xelatex -V mainf
 
 Estimating focus and astigmatism from two images at different focus settings is the idea of MAPFoSt [1]; automatic SEM
 focusing and stigmation goes back to at least [2]. This solver uses its own, simpler estimator (a linear fit to the log
-ratio of the two power spectra) and no MAPFoSt code. Image shifts use phase correlation [3]; the gold/carbon split uses
+ratio of the two power spectra) and no MAPFoSt code. The GeminiSEM twin's own built-in autofocus also uses
+MAPFoSt. Image shifts use phase correlation [3]; the gold/carbon split uses
 Otsu's threshold [4].
 
 1. Binding, J., Mikula, S. & Denk, W. (2013). Low-dosage maximum-a-posteriori focusing and stigmation. *Microscopy and Microanalysis* 19(1), 38-55. [doi:10.1017/S1431927612013852](https://doi.org/10.1017/S1431927612013852)
